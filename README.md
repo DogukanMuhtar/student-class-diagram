@@ -129,17 +129,18 @@ curl localhost:8080/students/100/gpa        # {"studentId":100,"gpa":3.57}
 
 `StudentTest.java` contains 17 test cases (TC-01 … TC-17) for the `Student` class, written with JUnit 5 and designed with equivalence partitioning, boundary value analysis and special-case checks. They cover construction, `enroll()`, duplicate enrollment, credit-weighted `calculateGPA()`, boundary grades and the `Department` link. The full test case table is in the assignment document.
 
-Run with JUnit 5, for example with the console launcher:
+Run with JUnit 5, for example with the console launcher. Download `junit-platform-console-standalone-<version>.jar` from Maven Central (`org.junit.platform:junit-platform-console-standalone`), put it in the project folder, then compile and run:
 
 ```bash
-java -jar junit-platform-console-standalone.jar execute --class-path . --scan-class-path
+javac -cp junit-platform-console-standalone-<version>.jar *.java
+java -jar junit-platform-console-standalone-<version>.jar execute --class-path . --scan-class-path
 ```
 
 Or add JUnit 5 (`org.junit.jupiter:junit-jupiter`) to a Maven or Gradle project.
 
 ### Known defects
 
-15 of 17 test cases pass. TC-16 and TC-17 describe defects in `Student.enroll()` and are marked `@Disabled` so the suite stays green:
+15 test cases pass and 2 are skipped. The skipped ones, TC-16 and TC-17, describe defects in `Student.enroll()` and are marked `@Disabled` so the suite stays green (JUnit reports them as "skipped", not "failed"). When enabled, both fail:
 
 1. `enroll(null)` throws a `NullPointerException` instead of rejecting the input with an `IllegalArgumentException`.
 2. `enroll(null)` first adds an `Enrollment` with a `null` course to the student's list, so every later `enroll()` call fails with a `NullPointerException`.

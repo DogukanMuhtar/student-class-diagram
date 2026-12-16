@@ -3,7 +3,7 @@
 Java implementation of a student class diagram, with JUnit 5 test cases and a simple HTTP API for the `Student` class.
 
 **Author:** Doğukan Muhtar (Student No: 20222017)
-**Course:** Software Testing
+**Course:** Software Engineering
 
 ## Class diagram
 
